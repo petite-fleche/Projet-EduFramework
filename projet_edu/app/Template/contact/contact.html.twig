@@ -1,0 +1,141 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --input-bg: #2c2c2c;
+            --accent-color: #bb86fc;
+            --text-color: #e0e0e0;
+            --border-color: #3a3a3a;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+        }
+
+        #principal {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        input[type="submit"],
+        a.button {
+            padding: 0.75rem;
+            background-color: var(--accent-color);
+            border: none;
+            color: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover,
+        a.button:hover {
+            background-color: #9a67ea;
+        }
+
+        .confirmation {
+            margin-top: 1rem;
+            color: #90ee90;
+            display: none;
+        }
+    </style>
+
+    <div id="principal">
+        <h1>{{ titre }}</h1>
+        <h2>Vous êtes en : {{ method }}</h2>
+
+        {% if method == "GET" %}
+            <form id="formulaire" method="POST">
+                <label for="nom">Votre nom</label>
+                <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required>
+
+                <label for="prenom">Votre prénom</label>
+                <input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+
+                <label for="email">Votre email</label>
+                <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+
+                <input type="submit" value="Envoyer">
+            </form>
+
+            <p id="confirmation" class="confirmation">Merci, vos informations ont été soumises !</p>
+
+            <script>
+                document.getElementById('formulaire').addEventListener('submit', function(event) {
+                    const nom = document.getElementById('nom').value.trim();
+                    const prenom = document.getElementById('prenom').value.trim();
+                    const email = document.getElementById('email').value.trim();
+
+                    if (!nom || !prenom || !email) {
+                        alert("Veuillez remplir tous les champs avant de soumettre le formulaire.");
+                        event.preventDefault();
+                        return;
+                    }
+
+                    const confirmation = confirm(`Confirmez-vous que toutes les informations sont valides ?`);
+                    if (!confirmation) {
+                        event.preventDefault();
+                    }
+                });
+            </script>
+            {% elseif method == "POST" %}
+            <h2>Votre nom est : <span style="font-weight: bold;">{{ nom }}</span></h2>
+            <h2>Votre prénom est : <span style="font-weight: bold;">{{ prenom }}</span></h2>
+            <h2>Votre email est : <span style="font-weight: bold;">{{ email }}</span></h2>
+            <a href="contact" class="button">Revenir</a>
+        {% endif %}
+    </div>
+{% endblock %}

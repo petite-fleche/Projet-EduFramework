@@ -1,0 +1,4 @@
+contact:
+    uri: /contact
+    controller: Controller\ContactController
+    httpMethod: [POST, GET]
